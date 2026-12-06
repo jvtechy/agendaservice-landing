@@ -245,7 +245,7 @@
         ? 'Aceites ilimitados de serviços'
         : `Até ${limiteAceites} aceites`;
     const base = [aceitesLine, taxaLine, 'Agenda, chat e painel de ganhos'];
-    if (key === 'essencial') base.push('Checkout Asaas em breve');
+    if (key === 'essencial') base.push('Checkout Asaas ativo no Web App');
     if (key === 'profissional') base.splice(2, 0, 'Melhor margem por serviço concluído');
     if (key === 'premium') base.push('Máxima margem para o prestador');
     return base;
