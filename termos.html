@@ -3,25 +3,185 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A2A1E" />
   <title>Termos de Uso — AgendaService</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
-  <style>body{font-family:Inter,system-ui,sans-serif;background:#0f0f0f;color:#e5e5e5}</style>
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body class="antialiased">
-  <div class="max-w-3xl mx-auto px-4 py-16">
-    <a href="index.html" class="text-emerald-500 text-sm hover:underline">← Voltar à landing</a>
-    <h1 class="text-3xl font-bold text-white mt-6 mb-4">Termos de Uso</h1>
-    <p class="text-gray-400 text-sm mb-8">AgendaService — produto JVTechy. Documento em elaboração.</p>
-    <div class="prose prose-invert space-y-4 text-sm text-gray-300 leading-relaxed">
-      <p>Ao utilizar o AgendaService, você concorda com estes termos. A plataforma conecta clientes a prestadores de serviços domésticos, mediando agendamento, comunicação e registro de pagamentos.</p>
-      <p><strong class="text-white">Cadastro:</strong> informações fornecidas devem ser verdadeiras. Prestadores passam por verificação documental antes da ativação.</p>
-      <p><strong class="text-white">Pagamentos:</strong> transações via PIX seguem o fluxo da plataforma (registro, execução do serviço e liberação conforme regras do sistema).</p>
-      <p><strong class="text-white">Assinatura de prestadores:</strong> prestadores iniciam no Trial (taxa de 20% por job) e podem contratar planos anuais Essencial (16%), Profissional (12%) ou Premium (5%), conforme o plano. A assinatura é independente do pagamento PIX do serviço pelo cliente. Checkout via Asaas conforme disponibilidade no Web App.</p>
-      <p><strong class="text-white">Responsabilidades:</strong> a JVTechy opera a tecnologia; a execução do serviço é de responsabilidade do prestador contratado, dentro das políticas da plataforma.</p>
-      <p>Para dúvidas: contato@jvtechy.com.br</p>
-    </div>
+<body class="legal-page antialiased font-sans">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 py-16">
+    <a href="index.html" class="inline-flex items-center gap-2 text-sm font-medium text-[#C5E8B0] hover:text-white transition-colors mb-6">← Voltar à landing</a>
+
+    <article class="legal-card p-6 sm:p-10">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Termos de Uso</h1>
+      <p class="mt-2 text-sm text-[#C5E8B0]/90">Condições para utilizar o AgendaService, plataforma de agendamento de serviços operada pela JVTechy.</p>
+      <p class="mt-1 text-xs font-medium text-gray-400">Última atualização: 5 de dezembro de 2026</p>
+
+      <div class="mt-8 space-y-8 text-[15px] sm:text-base leading-relaxed text-[#E6EFE9]/95">
+        <p>
+          Bem-vindo ao AgendaService! Estes Termos de Uso explicam, de forma clara, como a plataforma funciona e quais são
+          os direitos e deveres de quem a utiliza. Ao criar uma conta ou usar o AgendaService, você declara que leu e
+          concorda com estes Termos e com a nossa <a href="privacidade.html">Política de Privacidade</a>.
+          Se não concordar, não utilize a plataforma.
+        </p>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">1. Quem somos e o que fazemos</h2>
+          <p>
+            O AgendaService é um produto da <strong>JVTechy Desenvolvimento e Licenciamento de Softwares LTDA</strong> (“JVTechy”),
+            inscrita no CNPJ nº 62.835.026/0001-07, com sede em Rua Rio de Janeiro, 243, Sala 802, CEP 30160-040, Belo Horizonte - MG.
+            Somos uma plataforma tecnológica que <strong>conecta clientes a prestadores de serviços domésticos</strong>,
+            facilitando a busca, o agendamento, a comunicação e o registro de pagamentos.
+          </p>
+          <p>
+            A JVTechy atua como <strong>intermediadora tecnológica</strong>. Não somos a prestadora dos serviços
+            contratados: quem executa o serviço é o prestador escolhido, de forma autônoma ou por meio de sua empresa.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">2. Quem pode usar</h2>
+          <ul class="list-disc pl-6 space-y-1.5 marker:text-[#00E676]">
+            <li>Pessoas com 18 anos ou mais e plena capacidade civil, ou menores devidamente representados ou assistidos.</li>
+            <li><strong>Clientes:</strong> quem busca e contrata serviços pela plataforma.</li>
+            <li><strong>Prestadores:</strong> profissionais autônomos ou empresas que oferecem serviços e cumprem as etapas de cadastro e verificação.</li>
+            <li><strong>Administradores:</strong> equipe responsável pela operação, suporte e conferência da plataforma.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">3. Cadastro e conta</h2>
+          <ul class="list-disc pl-6 space-y-1.5 marker:text-[#00E676]">
+            <li>As informações fornecidas devem ser verdadeiras, completas e atualizadas (nome, e-mail, WhatsApp, endereço e, quando aplicável, documentos).</li>
+            <li>Prestadores passam por verificação documental antes da ativação da conta. A JVTechy pode recusar, suspender ou encerrar cadastros que não cumpram os requisitos.</li>
+            <li>Você é responsável pela guarda da sua senha e por todas as atividades realizadas na sua conta.</li>
+            <li>Cada pessoa deve manter apenas uma conta ativa por perfil, sendo vedado ceder ou vender a conta a terceiros.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">4. Como funcionam os agendamentos</h2>
+          <ul class="list-disc pl-6 space-y-1.5 marker:text-[#00E676]">
+            <li>O cliente escolhe o serviço, informa data, horário, endereço e as demais informações solicitadas e envia o pedido pela plataforma.</li>
+            <li>O pedido fica disponível para prestadores qualificados, que podem aceitá-lo. Quando um prestador aceita, o cliente é avisado pelos canais do app.</li>
+            <li>Cliente e prestador podem se comunicar pelo chat da plataforma. Recomendamos manter a comunicação dentro do app.</li>
+            <li>Em determinados serviços, o prestador poderá enviar um orçamento para aprovação do cliente antes da execução.</li>
+            <li>Cancelamentos, reagendamentos e condições específicas seguem as regras exibidas no app no momento da contratação.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">5. Pagamentos</h2>
+          <ul class="list-disc pl-6 space-y-1.5 marker:text-[#00E676]">
+            <li>O pagamento dos serviços é realizado preferencialmente via PIX, seguindo o fluxo da plataforma.</li>
+            <li>Os pagamentos podem passar por conferência da equipe administrativa antes da liberação.</li>
+            <li>Valores, taxas e condições são apresentados antes da confirmação do pedido.</li>
+            <li>Prestadores são responsáveis por emitir documentos fiscais quando exigido por lei e por suas obrigações tributárias.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">6. Planos e assinatura de prestadores</h2>
+          <p>
+            Prestadores iniciam no período <strong>Trial</strong>, com taxa de <strong>20% por serviço</strong> (job), e
+            podem contratar planos anuais que reduzem essa taxa:
+          </p>
+          <ul class="list-disc pl-6 space-y-1.5 marker:text-[#00E676]">
+            <li><strong>Essencial:</strong> taxa de 16% por serviço.</li>
+            <li><strong>Profissional:</strong> taxa de 12% por serviço.</li>
+            <li><strong>Premium:</strong> taxa de 5% por serviço.</li>
+          </ul>
+          <p>
+            A assinatura é <strong>independente</strong> do pagamento via PIX realizado pelo cliente pelo serviço.
+            O checkout da assinatura é feito via Asaas, conforme disponibilidade no Web App. Percentuais, prazos e
+            condições vigentes são os exibidos no app no momento da contratação.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">7. Responsabilidades da plataforma (JVTechy)</h2>
+          <ul class="list-disc pl-6 space-y-1.5 marker:text-[#00E676]">
+            <li>Operar e manter a tecnologia do AgendaService, com esforço razoável para disponibilidade e segurança.</li>
+            <li>Verificar documentalmente os prestadores antes da ativação, sem garantia da qualidade ou do resultado do serviço.</li>
+            <li>Proteger os dados pessoais conforme a Política de Privacidade e a LGPD.</li>
+            <li>Oferecer canal de suporte para dúvidas, problemas e solicitações.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">8. Responsabilidades dos prestadores</h2>
+          <ul class="list-disc pl-6 space-y-1.5 marker:text-[#00E676]">
+            <li>A execução do serviço, a qualidade técnica e o cumprimento das obrigações legais são de responsabilidade exclusiva do prestador.</li>
+            <li>Comparecer aos agendamentos aceitos ou comunicar com antecedência a impossibilidade.</li>
+            <li>Manter cadastro, documentos e dados de recebimento corretos e atualizados.</li>
+            <li>Usar os dados do cliente apenas para a finalidade do serviço aceito.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">9. Responsabilidades dos clientes</h2>
+          <ul class="list-disc pl-6 space-y-1.5 marker:text-[#00E676]">
+            <li>Fornecer informações corretas sobre o serviço, o local e a forma de acesso.</li>
+            <li>Estar disponível no horário agendado ou avisar sobre mudanças com antecedência.</li>
+            <li>Realizar o pagamento conforme o fluxo da plataforma e tratar o prestador com respeito.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">10. Condutas proibidas</h2>
+          <ul class="list-disc pl-6 space-y-1.5 marker:text-[#00E676]">
+            <li>Fornecer informações falsas, usar documentos de terceiros ou criar contas fraudulentas.</li>
+            <li>Combinar pagamentos fora da plataforma para evitar taxas ou burlar o fluxo de segurança.</li>
+            <li>Ofender, discriminar, assediar ou ameaçar outros usuários.</li>
+            <li>Tentar acessar áreas restritas ou comprometer a segurança do sistema.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">11. Propriedade intelectual</h2>
+          <p>
+            A marca AgendaService, o logotipo, o design, o código e demais elementos da plataforma pertencem à JVTechy
+            ou são utilizados sob licença. Estes Termos não transferem a você nenhum direito de propriedade intelectual.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">12. Privacidade e proteção de dados</h2>
+          <p>
+            Tratamos seus dados pessoais conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Para entender
+            quais dados coletamos, por que e quais são os seus direitos, leia a
+            <a href="privacidade.html">Política de Privacidade</a>.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">13. Lei aplicável e foro</h2>
+          <p>
+            Estes Termos são regidos pelas leis da República Federativa do Brasil. Fica eleito o foro da comarca de
+            <strong>Belo Horizonte/MG</strong>, ressalvado ao consumidor o direito de optar pelo foro do seu domicílio.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">14. Contato</h2>
+          <address class="not-italic legal-inset p-4 text-sm leading-relaxed">
+            <p class="font-bold text-white">JVTechy Desenvolvimento e Licenciamento de Softwares LTDA</p>
+            <p>CNPJ: 62.835.026/0001-07</p>
+            <p>Rua Rio de Janeiro, 243, Sala 802, CEP 30160-040, Belo Horizonte - MG</p>
+            <p>Telefone: <a href="tel:+5531972485122">(31) 97248-5122</a></p>
+            <p>E-mail: <a href="mailto:contato@jvtechy.com.br">contato@jvtechy.com.br</a></p>
+          </address>
+        </section>
+      </div>
+
+      <nav class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row gap-3 sm:gap-6 text-sm" aria-label="Outros documentos">
+        <a href="termos.html">Termos de Uso</a>
+        <a href="privacidade.html">Política de Privacidade</a>
+        <a href="mailto:contato@jvtechy.com.br" class="sm:ml-auto">contato@jvtechy.com.br</a>
+      </nav>
+    </article>
   </div>
 </body>
 </html>

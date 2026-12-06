@@ -3,24 +3,176 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A2A1E" />
   <title>Política de Privacidade — AgendaService</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
-  <style>body{font-family:Inter,system-ui,sans-serif;background:#0f0f0f;color:#e5e5e5}</style>
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body class="antialiased">
-  <div class="max-w-3xl mx-auto px-4 py-16">
-    <a href="index.html" class="text-emerald-500 text-sm hover:underline">← Voltar à landing</a>
-    <h1 class="text-3xl font-bold text-white mt-6 mb-4">Política de Privacidade</h1>
-    <p class="text-gray-400 text-sm mb-8">AgendaService — produto JVTechy. Documento em elaboração (LGPD).</p>
-    <div class="space-y-4 text-sm text-gray-300 leading-relaxed">
-      <p>Coletamos dados necessários ao funcionamento do serviço: identificação, contato (e-mail, WhatsApp), documentos de prestadores, dados de agendamento e pagamento.</p>
-      <p><strong class="text-white">Uso:</strong> autenticação, agendamentos, chat, notificações, verificação de prestadores e suporte.</p>
-      <p><strong class="text-white">Compartilhamento:</strong> informações de contato e endereço de serviço são compartilhadas entre cliente e prestador envolvidos no agendamento.</p>
-      <p><strong class="text-white">Armazenamento:</strong> dados hospedados em infraestrutura cloud com controles de acesso (Supabase e serviços associados).</p>
-      <p><strong class="text-white">Seus direitos:</strong> solicite acesso, correção ou exclusão via contato@jvtechy.com.br.</p>
-    </div>
+<body class="legal-page antialiased font-sans">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 py-16">
+    <a href="index.html" class="inline-flex items-center gap-2 text-sm font-medium text-[#C5E8B0] hover:text-white transition-colors mb-6">← Voltar à landing</a>
+
+    <article class="legal-card p-6 sm:p-10">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Política de Privacidade</h1>
+      <p class="mt-2 text-sm text-[#C5E8B0]/90">Como o AgendaService coleta, usa, compartilha e protege os seus dados pessoais, em conformidade com a LGPD.</p>
+      <p class="mt-1 text-xs font-medium text-gray-400">Última atualização: 5 de dezembro de 2026</p>
+
+      <div class="mt-8 space-y-8 text-[15px] sm:text-base leading-relaxed text-[#E6EFE9]/95">
+        <p>
+          A sua privacidade é importante para nós. Esta Política explica, de forma transparente, quais dados pessoais o
+          AgendaService trata, para que finalidades, com quem os compartilhamos e como você pode exercer seus direitos,
+          nos termos da Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD). Ela deve ser lida em conjunto com
+          os nossos <a href="termos.html">Termos de Uso</a>.
+        </p>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">1. Quem é o controlador dos dados</h2>
+          <p>O AgendaService é um produto da JVTechy, controladora dos dados pessoais tratados na plataforma:</p>
+          <address class="not-italic legal-inset p-4 text-sm leading-relaxed">
+            <p class="font-bold text-white">JVTechy Desenvolvimento e Licenciamento de Softwares LTDA</p>
+            <p>CNPJ: 62.835.026/0001-07</p>
+            <p>Rua Rio de Janeiro, 243, Sala 802, CEP 30160-040, Belo Horizonte - MG</p>
+            <p>Telefone: <a href="tel:+5531972485122">(31) 97248-5122</a></p>
+            <p>E-mail: <a href="mailto:contato@jvtechy.com.br">contato@jvtechy.com.br</a></p>
+          </address>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">2. Quais dados coletamos</h2>
+          <p>Coletamos apenas os dados necessários para o funcionamento do serviço:</p>
+          <ul class="list-disc pl-6 space-y-1.5 marker:text-[#00E676]">
+            <li><strong>Identificação e conta:</strong> nome completo, e-mail, senha (protegida), foto de perfil e tipo de perfil.</li>
+            <li><strong>Contato:</strong> telefone/WhatsApp e e-mail.</li>
+            <li><strong>Endereço:</strong> endereço do serviço e informações do imóvel necessárias à execução.</li>
+            <li><strong>Dados de prestadores:</strong> documentos para verificação, serviços oferecidos e dados de recebimento (como chave PIX).</li>
+            <li><strong>Agendamentos e comunicação:</strong> serviços contratados, datas, chat, avaliações e histórico.</li>
+            <li><strong>Pagamentos e assinaturas:</strong> registros de PIX, comprovantes e situação de assinatura. Não armazenamos dados completos de cartão.</li>
+            <li><strong>Dados técnicos:</strong> dispositivo, navegador, registros de acesso e informações para push (quando autorizado).</li>
+          </ul>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">3. Para que usamos os dados</h2>
+          <ul class="list-disc pl-6 space-y-1.5 marker:text-[#00E676]">
+            <li>Criar e autenticar a conta e manter a segurança da plataforma.</li>
+            <li>Permitir busca, agendamento, aceitação e execução dos serviços.</li>
+            <li>Viabilizar chat, notificações e avisos sobre agendamentos.</li>
+            <li>Verificar prestadores e prevenir fraudes.</li>
+            <li>Processar, registrar e conferir pagamentos, repasses e assinaturas.</li>
+            <li>Prestar suporte e cumprir obrigações legais.</li>
+            <li>Melhorar a plataforma com análises de uso e desempenho.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">4. Bases legais</h2>
+          <ul class="list-disc pl-6 space-y-1.5 marker:text-[#00E676]">
+            <li>Execução de contrato ou procedimentos preliminares.</li>
+            <li>Cumprimento de obrigação legal ou regulatória.</li>
+            <li>Legítimo interesse (segurança, prevenção a fraudes e melhoria do serviço).</li>
+            <li>Consentimento, quando necessário (ex.: notificações push).</li>
+          </ul>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">5. Com quem compartilhamos</h2>
+          <p>Não vendemos os seus dados pessoais. O compartilhamento ocorre apenas quando necessário:</p>
+          <ul class="list-disc pl-6 space-y-1.5 marker:text-[#00E676]">
+            <li><strong>Entre cliente e prestador:</strong> contato, endereço e detalhes do agendamento entre as partes envolvidas.</li>
+            <li><strong>Fornecedores de tecnologia:</strong> Supabase, hospedagem, WhatsApp/e-mail, push e mapas.</li>
+            <li><strong>Meios de pagamento:</strong> Asaas (assinaturas) e sistema PIX.</li>
+            <li><strong>Autoridades:</strong> quando houver obrigação legal ou ordem judicial.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">6. Armazenamento e segurança</h2>
+          <p>
+            Os dados são hospedados em infraestrutura em nuvem com controles de acesso (Supabase e serviços associados).
+            Adotamos medidas técnicas e administrativas razoáveis para proteger as informações. Em caso de incidente
+            relevante, comunicaremos os titulares e a ANPD conforme a legislação.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">7. Por quanto tempo guardamos</h2>
+          <p>
+            Mantemos os dados pelo tempo necessário às finalidades desta Política, enquanto a conta estiver ativa e,
+            depois, pelos prazos legais. Após esse período, os dados são excluídos ou anonimizados.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">8. Seus direitos como titular</h2>
+          <ul class="list-disc pl-6 space-y-1.5 marker:text-[#00E676]">
+            <li>Confirmação de tratamento e acesso aos dados.</li>
+            <li>Correção de dados incompletos, inexatos ou desatualizados.</li>
+            <li>Anonimização, bloqueio ou eliminação de dados desnecessários.</li>
+            <li>Portabilidade, nos termos da regulamentação.</li>
+            <li>Eliminação de dados tratados com base em consentimento.</li>
+            <li>Informação sobre compartilhamentos e revogação de consentimento.</li>
+          </ul>
+          <p>
+            Para exercer seus direitos, envie solicitação para
+            <a href="mailto:contato@jvtechy.com.br">contato@jvtechy.com.br</a>.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">9. Notificações e comunicações</h2>
+          <p>
+            Enviamos mensagens relacionadas ao serviço (confirmações, lembretes, avisos de pagamento) por WhatsApp,
+            e-mail ou push. Você pode desativar push nas configurações do dispositivo; avisos essenciais ao serviço
+            podem continuar enquanto houver agendamentos em andamento.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">10. Cookies e tecnologias semelhantes</h2>
+          <p>
+            Utilizamos armazenamento local e tecnologias semelhantes para manter você conectado, lembrar preferências
+            e garantir funcionamento e segurança. Limpar esses dados no navegador pode afetar algumas funcionalidades.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">11. Crianças e adolescentes</h2>
+          <p>
+            O AgendaService não é destinado a menores de 18 anos sem representação ou assistência legal.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">12. Alterações desta Política</h2>
+          <p>
+            Podemos atualizar esta Política periodicamente. Mudanças relevantes serão comunicadas pelo app ou por e-mail.
+            A data da última atualização está indicada no topo desta página.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-white">13. Contato</h2>
+          <p>
+            Dúvidas sobre privacidade? Fale conosco. Você também pode contatar a Autoridade Nacional de Proteção de Dados (ANPD).
+          </p>
+          <address class="not-italic legal-inset p-4 text-sm leading-relaxed">
+            <p class="font-bold text-white">JVTechy Desenvolvimento e Licenciamento de Softwares LTDA</p>
+            <p>CNPJ: 62.835.026/0001-07</p>
+            <p>Rua Rio de Janeiro, 243, Sala 802, CEP 30160-040, Belo Horizonte - MG</p>
+            <p>Telefone: <a href="tel:+5531972485122">(31) 97248-5122</a></p>
+            <p>E-mail: <a href="mailto:contato@jvtechy.com.br">contato@jvtechy.com.br</a></p>
+          </address>
+        </section>
+      </div>
+
+      <nav class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row gap-3 sm:gap-6 text-sm" aria-label="Outros documentos">
+        <a href="termos.html">Termos de Uso</a>
+        <a href="privacidade.html">Política de Privacidade</a>
+        <a href="mailto:contato@jvtechy.com.br" class="sm:ml-auto">contato@jvtechy.com.br</a>
+      </nav>
+    </article>
   </div>
 </body>
 </html>

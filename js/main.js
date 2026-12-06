@@ -428,7 +428,7 @@
             </ul>
             <a data-app-link data-app-path="/" data-app-params='${params}'
               class="mt-8 inline-flex items-center justify-center w-full font-semibold px-5 py-3 rounded-xl text-sm ${
-                featured ? 'btn-primary text-white' : 'btn-outline-gold text-gold-light'
+                featured ? 'btn-primary' : 'btn-outline-brand'
               }">Assinar anualmente</a>
           </article>`;
       })
