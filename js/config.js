@@ -4,7 +4,7 @@
  * supabase*: mesma base do app — planos_assinatura / assinaturas_prestador.
  */
 window.AGENDASERVICE_CONFIG = {
-  appUrl: 'https://agendaservice.vercel.app',
+  appUrl: 'https://agendaservi.com.br',
   whatsappSuporte: '5531998163074',
   emailContato: 'contato@jvtechy.com.br',
   whatsappLeads: '',
@@ -25,7 +25,12 @@ window.AGENDASERVICE_CONFIG = {
   },
   /** Incremente ao trocar PNGs em assets/ (cache do navegador e CDN). */
   assetsVersion: '20260406',
-  /** Taxa por job (%) quando a coluna taxa_job não vier do Supabase. */
+  /**
+   * false (padrão): taxas exibidas vêm de taxaPorCodigo (20/16/12/5).
+   * true: usa taxa_job da tabela planos_assinatura quando a coluna existir.
+   */
+  prioridadeTaxaSupabase: false,
+  /** Taxa por job (%) — fonte oficial na landing quando prioridadeTaxaSupabase é false. */
   taxaPorCodigo: {
     trial: 20,
     essencial: 16,
@@ -46,7 +51,7 @@ window.AGENDASERVICE_CONFIG = {
     {
       perfil: 'cliente',
       titulo: 'Meus agendamentos',
-      arquivo: 'CLIENTE_MEUS_AGENDAMENTOS-2.PNG',
+      arquivo: 'CLIENTE_MEUS_AGENDAMENTOS-2.png',
       descricao: 'Lista de pedidos em andamento — compare prestadores e escolha quem vai atender.',
     },
     {
@@ -58,7 +63,7 @@ window.AGENDASERVICE_CONFIG = {
     {
       perfil: 'cliente',
       titulo: 'Serviços concluídos',
-      arquivo: 'CLIENTE_SERVICOS_CONCLUIDOS.png',
+      arquivo: 'CLIENTE_SERVICOS_CONCLUIDOS-2.png',
       descricao: 'Histórico de serviços finalizados, avaliações e liberação de pagamento.',
     },
     {
@@ -82,7 +87,7 @@ window.AGENDASERVICE_CONFIG = {
     {
       perfil: 'prestador',
       titulo: 'Meus serviços — mapa',
-      arquivo: 'PRESTADOR_MEUS_SERVICOS-MAPA-2.PNG',
+      arquivo: 'PRESTADOR_MEUS_SERVICOS-MAPA-2.png',
       descricao: 'Mapa com localização dos atendimentos para planejar o deslocamento.',
     },
     {

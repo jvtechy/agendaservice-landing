@@ -147,6 +147,18 @@ body {
   letter-spacing: 0.04em;
 }
 
+@media (max-width: 1279px) {
+  #site-header .header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  #site-header .header-actions {
+    margin-left: auto;
+  }
+}
+
 #site-header nav.site-nav {
   display: none;
   flex-wrap: nowrap;
@@ -180,6 +192,11 @@ body {
 
 #site-header .header-actions {
   flex-shrink: 0;
+  /* Nav is display:none below xl, so this must stay in column 3.
+     Otherwise it falls into the flexible middle track and the
+     hamburger sits near the center of the screen. */
+  grid-column: 3;
+  justify-self: end;
 }
 
 /* Hero image — foto campanha (já inclui o app no celular) */

@@ -1,0 +1,22 @@
+Pasta FEIRA-LABACE (equivalente a C:\FEIRA-LABACE no Windows)
+
+Copie todo o conteúdo desta pasta para:
+  C:\FEIRA-LABACE
+
+Baixar tudo do GitHub (Windows):
+  1) Clone o repositório agendaservice-landing (branch main), ou
+  2) Execute na raiz do repo: baixar-FEIRA-LABACE.cmd
+     (salva em C:\FEIRA-LABACE por padrão)
+  PowerShell: .\scripts\baixar-FEIRA-LABACE.ps1 -Destino "C:\FEIRA-LABACE"
+  Linux/macOS: ./scripts/baixar-FEIRA-LABACE.sh ~/FEIRA-LABACE
+
+Estrutura:
+  originais/   — fotos extraídas do backup, sem alteração
+  restauradas/     — versões clássicas (ruído, contraste e cor)
+  restauradas_ia/  — versões com IA (mais nitidez e cores vivas)
+  videos/              — arquivos .mov do backup (sem processamento)
+  videos_restaurados/  — vídeos GEDC0056–0060 em MP4 (ruído, cor, nitidez e áudio)
+
+Restauração clássica nas imagens .jpg (pipeline OpenCV, fiel ao original).
+Restauração IA em restauradas_ia/ (nitidez, cores e limpeza de artefatos; pode suavizar detalhes finos).
+Vídeos restaurados: denoise, contraste/cor, leve nitidez, áudio com redução de ruído (H.264/AAC).

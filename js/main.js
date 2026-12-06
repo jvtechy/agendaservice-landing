@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const cfg = window.AGENDASERVICE_CONFIG || { appUrl: 'http://localhost:3000' };
+  const cfg = window.AGENDASERVICE_CONFIG || { appUrl: 'https://agendaservi.com.br' };
 
   function appLink(path, params) {
     const base = (cfg.appUrl || '').replace(/\/$/, '');
@@ -215,7 +215,17 @@
     const dias = Number(trial.trial_dias != null ? trial.trial_dias : 7);
     const taxaDefault =
       cfg.taxaPorCodigo && cfg.taxaPorCodigo.trial != null ? cfg.taxaPorCodigo.trial : 20;
-    const taxa = Number(trial.taxa_job != null ? trial.taxa_job : taxaDefault);
+    const taxa =
+      trial.taxa_job != null && !Number.isNaN(Number(trial.taxa_job))
+        ? Number(trial.taxa_job)
+        : Number(taxaDefault);
+
+    const tituloEl = document.getElementById('planos-trial-titulo');
+    if (tituloEl) {
+      const nome = trial.nome || 'Trial';
+      const label = trial.statusLabel || trial.codigo || 'trial';
+      tituloEl.innerHTML = `${nome} — <span class="text-primary">${label}</span>`;
+    }
 
     document.querySelectorAll('[data-trial-aceites]').forEach((el) => {
       el.textContent = String(aceites);
@@ -223,6 +233,21 @@
     document.querySelectorAll('[data-trial-dias]').forEach((el) => {
       el.textContent = String(dias);
     });
+
+    const resumoEl = document.getElementById('planos-trial-resumo');
+    if (resumoEl) {
+      const descDb =
+        trial.descricao != null && String(trial.descricao).trim() !== ''
+          ? String(trial.descricao).trim()
+          : '';
+      if (descDb) {
+        resumoEl.textContent = descDb;
+      } else {
+        resumoEl.innerHTML = `Restam <strong class="text-white" data-trial-aceites>${aceites}</strong> aceite(s) e
+                <strong class="text-white" data-trial-dias>${dias}</strong> dia(s) de trial.`;
+      }
+    }
+
     const taxaEl = document.getElementById('planos-trial-taxa');
     if (taxaEl) taxaEl.textContent = `Taxa atual por job: ${taxa}%`;
 
@@ -236,38 +261,61 @@
     cfg.taxaPorCodigo || {}
   );
 
-  const PLAN_META = {
-    essencial: {
-      tagline: 'Menos que um Sanduíche',
-      taxa_job: TAXA_POR_CODIGO.essencial,
-      features: [
-        'Aceites ilimitados de serviços',
-        `Taxa de ${TAXA_POR_CODIGO.essencial}% por job`,
-        'Agenda, chat e painel de ganhos',
-        'Checkout Asaas em breve',
-      ],
-    },
-    profissional: {
-      tagline: 'Custa menos que uma mini pizza por mês',
-      taxa_job: TAXA_POR_CODIGO.profissional,
-      features: [
-        'Aceites ilimitados de serviços',
-        `Taxa reduzida de ${TAXA_POR_CODIGO.profissional}% por job`,
-        'Melhor margem por serviço concluído',
-        'Agenda, chat e painel de ganhos',
-      ],
-    },
-    premium: {
-      tagline: 'Você vai pagar menos do que uma pizza!',
-      taxa_job: TAXA_POR_CODIGO.premium,
-      features: [
-        'Aceites ilimitados de serviços',
-        `Taxa de ${TAXA_POR_CODIGO.premium}% por job`,
-        'Máxima margem para o prestador',
-        'Agenda, chat e painel de ganhos',
-      ],
-    },
+  let planosTaxaColumnAvailable = false;
+
+  const PLAN_KEYS = ['essencial', 'profissional', 'premium', 'trial'];
+
+  const PLAN_TAGLINES = {
+    essencial: 'Menos que um Sanduíche',
+    profissional: 'Custa menos que uma mini pizza por mês',
+    premium: 'Você vai pagar menos do que uma pizza!',
   };
+
+  function fallbackPlanByKey(key) {
+    if (!key || !Array.isArray(cfg.planosAssinaturaFallback)) return null;
+    return cfg.planosAssinaturaFallback.find((p) => planMetaKey(p.codigo) === key) || null;
+  }
+
+  function extractTaxaFromRow(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const cols = ['taxa_servico_pct', 'taxa_job', 'taxa', 'taxa_percent', 'percentual_taxa'];
+    for (const col of cols) {
+      if (raw[col] == null || raw[col] === '') continue;
+      const n = Number(raw[col]);
+      if (!Number.isNaN(n)) return n;
+    }
+    return null;
+  }
+
+  function resolveTaxaJob(raw, key) {
+    const fromDb = extractTaxaFromRow(raw);
+    const fromConfig = key && TAXA_POR_CODIGO[key] != null ? Number(TAXA_POR_CODIGO[key]) : null;
+    if (fromDb != null && (cfg.prioridadeTaxaSupabase || planosTaxaColumnAvailable || fromConfig == null)) {
+      return fromDb;
+    }
+    if (fromConfig != null) return fromConfig;
+    const fb = key ? fallbackPlanByKey(key) : null;
+    if (fb && fb.taxa_job != null) return Number(fb.taxa_job);
+    return fromDb;
+  }
+
+  function buildPlanFeatures(key, taxa, limiteAceites) {
+    const taxaLine =
+      taxa == null
+        ? 'Taxa conforme o plano'
+        : key === 'profissional'
+          ? `Taxa reduzida de ${taxa}% por job`
+          : `Taxa de ${taxa}% por job`;
+    const aceitesLine =
+      limiteAceites == null || limiteAceites <= 0
+        ? 'Aceites ilimitados de serviços'
+        : `Até ${limiteAceites} aceites`;
+    const base = [aceitesLine, taxaLine, 'Agenda, chat e painel de ganhos'];
+    if (key === 'essencial') base.push('Checkout Asaas em breve');
+    if (key === 'profissional') base.splice(2, 0, 'Melhor margem por serviço concluído');
+    if (key === 'premium') base.push('Máxima margem para o prestador');
+    return base;
+  }
 
   function formatBRL(value) {
     return Number(value || 0).toLocaleString('pt-BR', {
@@ -277,8 +325,37 @@
   }
 
   function planMetaKey(codigo) {
-    const code = String(codigo || '');
-    return Object.keys(PLAN_META).find((k) => code.includes(k)) || null;
+    const code = String(codigo || '').toLowerCase();
+    return PLAN_KEYS.find((k) => code.includes(k)) || null;
+  }
+
+  function isPlanRowActive(row) {
+    if (!row || typeof row !== 'object') return false;
+    const s = row.status;
+    if (s == null || s === '') return true;
+    if (s === true) return true;
+    if (s === false) return false;
+    const str = String(s).toLowerCase().trim();
+    if (['1', 'true', 'ativo', 'active', 'sim', 's'].includes(str)) return true;
+    if (['0', 'false', 'inativo', 'inactive', 'nao', 'não', 'n'].includes(str)) return false;
+    const n = Number(s);
+    return !Number.isNaN(n) && n === 1;
+  }
+
+  function isTrialPlanRow(row) {
+    const c = String(row?.codigo || row?.nome || '').toLowerCase();
+    return c.includes('trial');
+  }
+
+  function extractPrecoAnual(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const cols = ['preco_anual', 'precoAnual', 'valor_anual', 'preco'];
+    for (const col of cols) {
+      if (raw[col] == null || raw[col] === '') continue;
+      const n = Number(raw[col]);
+      if (!Number.isNaN(n)) return n;
+    }
+    return null;
   }
 
   function normalizePlan(raw) {
@@ -288,42 +365,70 @@
       .replace(/[\u0300-\u036f]/g, '')
       .replace(/\s+/g, '_');
     const key = planMetaKey(codigo);
-    const meta = (key && PLAN_META[key]) || {};
-    const taxaFromCodigo = key && TAXA_POR_CODIGO[key] != null ? Number(TAXA_POR_CODIGO[key]) : null;
-    const taxa =
-      raw.taxa_job != null
-        ? Number(raw.taxa_job)
-        : meta.taxa_job != null
-          ? Number(meta.taxa_job)
-          : taxaFromCodigo;
+    const fb = key ? fallbackPlanByKey(key) : null;
+    const taxa = resolveTaxaJob(raw, key);
+    const limite =
+      raw.limite_aceites == null || raw.limite_aceites === ''
+        ? fb && fb.limite_aceites != null
+          ? fb.limite_aceites
+          : null
+        : Number(raw.limite_aceites);
+
+    const precoDb = extractPrecoAnual(raw);
+    const descricaoDb =
+      raw.descricao != null && String(raw.descricao).trim() !== '' ? String(raw.descricao).trim() : '';
+    const taglineDb =
+      raw.tagline != null && String(raw.tagline).trim() !== ''
+        ? String(raw.tagline).trim()
+        : raw.frase_destaque != null && String(raw.frase_destaque).trim() !== ''
+          ? String(raw.frase_destaque).trim()
+          : raw.subtitulo != null && String(raw.subtitulo).trim() !== ''
+            ? String(raw.subtitulo).trim()
+            : '';
+
     return {
-      codigo,
-      nome: raw.nome || 'Plano',
-      tagline: raw.tagline || meta.tagline || '',
-      descricao: raw.descricao || '',
-      preco_anual: raw.preco_anual == null ? null : Number(raw.preco_anual),
+      codigo: key || codigo,
+      nome: raw.nome || fb?.nome || 'Plano',
+      tagline: taglineDb || fb?.tagline || (key && PLAN_TAGLINES[key]) || '',
+      descricao: descricaoDb || fb?.descricao || '',
+      preco_anual: precoDb != null ? precoDb : fb?.preco_anual == null ? null : Number(fb.preco_anual),
       taxa_job: taxa,
-      limite_aceites:
-        raw.limite_aceites == null || raw.limite_aceites === ''
-          ? null
-          : Number(raw.limite_aceites),
-      ordem: Number(raw.ordem || 0),
-      status: raw.status,
-      features: meta.features || [],
+      limite_aceites: limite,
+      ordem: Number(raw.ordem != null ? raw.ordem : fb?.ordem || 0),
+      status: raw.status != null ? raw.status : fb?.status,
+      features: buildPlanFeatures(key, taxa, limite),
     };
   }
 
   function planFeatures(plan) {
     if (plan.features && plan.features.length) return plan.features;
-    const taxa =
-      plan.taxa_job == null ? 'taxa conforme o plano' : `Taxa de ${plan.taxa_job}% por job`;
-    return [
-      plan.limite_aceites == null || plan.limite_aceites <= 0
-        ? 'Aceites ilimitados de serviços'
-        : `Até ${plan.limite_aceites} aceites`,
-      taxa,
-      'Agenda, chat e painel de ganhos',
-    ];
+    const key = planMetaKey(plan.codigo);
+    return buildPlanFeatures(key, plan.taxa_job, plan.limite_aceites);
+  }
+
+  function applyTrialFromPlanRows(rows) {
+    if (!Array.isArray(rows) || !rows.length) return;
+    const trialRow = rows.find((r) => {
+      const c = String(r.codigo || r.nome || '').toLowerCase();
+      return c.includes('trial');
+    });
+    if (!trialRow) return;
+    const trial = { ...(cfg.trialAssinatura || {}) };
+    if (trialRow.nome) trial.nome = String(trialRow.nome);
+    if (trialRow.codigo) trial.codigo = String(trialRow.codigo);
+    if (trialRow.descricao != null && String(trialRow.descricao).trim() !== '') {
+      trial.descricao = String(trialRow.descricao).trim();
+    }
+    if (trialRow.duracao_trial_dias != null) {
+      trial.trial_dias = Number(trialRow.duracao_trial_dias);
+    } else if (trialRow.trial_dias != null) {
+      trial.trial_dias = Number(trialRow.trial_dias);
+    }
+    if (trialRow.trial_aceites != null) trial.trial_aceites = Number(trialRow.trial_aceites);
+    if (trialRow.limite_aceites != null) trial.trial_aceites = Number(trialRow.limite_aceites);
+    const t = extractTaxaFromRow(trialRow);
+    if (t != null) trial.taxa_job = t;
+    cfg.trialAssinatura = trial;
   }
 
   function isFeaturedPlan(plan) {
@@ -379,14 +484,24 @@
     });
   }
 
-  function renderPlans(plans) {
+  function renderPlans(plans, options) {
+    const opts = options || {};
     const grid = document.getElementById('planos-grid');
     if (!grid) return;
 
     const sorted = [...plans]
       .map(normalizePlan)
-      .filter((p) => p.status == null || Number(p.status) === 1)
+      .filter((p) => !String(p.codigo || '').includes('trial'))
+      .filter((p) => isPlanRowActive({ status: p.status }))
       .sort((a, b) => a.ordem - b.ordem);
+
+    if (!sorted.length && !opts._usedFallback) {
+      const fb = Array.isArray(cfg.planosAssinaturaFallback) ? cfg.planosAssinaturaFallback : [];
+      if (fb.length && plans !== fb) {
+        renderPlans(fb, { _usedFallback: true });
+        return;
+      }
+    }
 
     if (!sorted.length) {
       grid.innerHTML =
@@ -438,25 +553,38 @@
   }
 
   async function fetchPlanosFromSupabase(url, key) {
-    const baseSelect =
-      'id,nome,codigo,descricao,preco_anual,limite_aceites,status,ordem,taxa_job';
     const headers = {
       apikey: key,
       Authorization: `Bearer ${key}`,
       Accept: 'application/json',
     };
-    const query = `select=${baseSelect}&status=eq.1&order=ordem.asc`;
-    let res = await fetch(`${url}/rest/v1/planos_assinatura?${query}`, { headers });
-    if (res.status === 400) {
-      const fallbackSelect =
-        'id,nome,codigo,descricao,preco_anual,limite_aceites,status,ordem';
-      res = await fetch(`${url}/rest/v1/planos_assinatura?select=${fallbackSelect}&status=eq.1&order=ordem.asc`, {
+    const selectFull =
+      'id,nome,codigo,descricao,preco_anual,preco_mensal_ref,limite_aceites,status,ordem,taxa_servico_pct,duracao_trial_dias,frase_destaque,is_trial';
+    const selectMinimal =
+      'id,nome,codigo,descricao,preco_anual,limite_aceites,status,ordem';
+
+    async function request(select) {
+      const res = await fetch(`${url}/rest/v1/planos_assinatura?select=${select}&order=ordem.asc`, {
         headers,
       });
+      return res;
     }
+
+    let res = await request(selectFull);
+    if (res.status === 400) {
+      planosTaxaColumnAvailable = false;
+      res = await request(selectMinimal);
+    }
+
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const rows = await res.json();
-    return Array.isArray(rows) ? rows : [];
+    let rows = await res.json();
+    if (!Array.isArray(rows)) rows = [];
+
+    planosTaxaColumnAvailable = rows.some((r) => extractTaxaFromRow(r) != null);
+
+    rows = rows.filter((r) => isPlanRowActive(r));
+
+    return rows;
   }
 
   async function loadPlanosAssinatura() {
@@ -468,30 +596,26 @@
 
     if (!url || !key) {
       renderPlans(fallback);
+      renderTrialBanner();
       return;
     }
 
     try {
-      let rows = await fetchPlanosFromSupabase(url, key);
+      const rows = await fetchPlanosFromSupabase(url, key);
       if (!rows.length) {
-        const headers = {
-          apikey: key,
-          Authorization: `Bearer ${key}`,
-          Accept: 'application/json',
-        };
-        const res = await fetch(
-          `${url}/rest/v1/planos_assinatura?select=id,nome,codigo,descricao,preco_anual,limite_aceites,status,ordem&order=ordem.asc`,
-          { headers }
+        console.warn(
+          'planos_assinatura: nenhum plano retornado (RLS, tabela vazia ou status inativo). ' +
+            'Execute supabase/planos_assinatura-rls-landing.sql no Supabase. Usando fallback local.'
         );
-        if (res.ok) {
-          const all = await res.json();
-          if (Array.isArray(all)) rows = all.filter((r) => r.status == null || Number(r.status) === 1);
-        }
       }
-      renderPlans(rows.length ? rows : fallback);
-    } catch {
+      applyTrialFromPlanRows(rows);
+      const paidRows = rows.filter((r) => !isTrialPlanRow(r));
+      renderPlans(paidRows.length ? paidRows : fallback);
+    } catch (err) {
+      console.warn('planos_assinatura:', err);
       renderPlans(fallback);
     }
+    renderTrialBanner();
   }
 
   function renderPorDentroGaleria() {
@@ -541,6 +665,5 @@
   }
 
   loadPlanosAssinatura();
-  renderTrialBanner();
   renderPorDentroGaleria();
 })();
