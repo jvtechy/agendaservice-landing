@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="AgendaService — agende serviços para o seu lar com profissionais verificados, preço transparente e pagamento via PIX. Web App PWA, sem App Store." />
-  <meta name="theme-color" content="#0A2A1E" />
+  <meta name="theme-color" content="#F4F1EA" />
   <meta property="og:title" content="AgendaService — Serviços domésticos com profissionais verificados" />
   <meta property="og:description" content="Do agendamento à conclusão: seguro, transparente e direto no navegador." />
   <meta property="og:type" content="website" />
@@ -20,28 +20,30 @@
       theme: {
         extend: {
           colors: {
-            primary: '#00E676',
+            primary: '#16A34A',
             brand: {
+              cream: '#F4F1EA',
               deep: '#0A2A1E',
               forest: '#0B2E22',
+              ink: '#1B4332',
               mid: '#1F4A3A',
               soft: '#3A7458',
               mint: '#C5E8B0',
               text: '#E6EFE9',
             },
-            dark: { DEFAULT: '#0F1411', card: '#16201B', muted: '#1F4A3A' },
-            gold: { DEFAULT: '#34D399', light: '#C5E8B0' },
+            dark: { DEFAULT: '#0B2E22', card: '#164030', muted: '#1F4A3A' },
+            gold: { DEFAULT: '#EAB308', light: '#C5E8B0' },
           },
           fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
         },
       },
     };
   </script>
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=20260406b" />
 </head>
 <body class="font-sans text-brand-text antialiased overflow-x-hidden">
 
-  <!-- Header (padrão verde escuro do AgendaService) -->
+  <!-- Header (creme #F4F1EA — igual ao app) -->
   <header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-shadow">
     <div class="header-inner w-full mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 xl:grid xl:grid-cols-[auto_1fr_auto] xl:items-center xl:gap-12 2xl:gap-16">
       <a href="#" class="header-logo brand-lockup shrink-0 min-w-0" aria-label="AgendaService — início">
@@ -53,20 +55,20 @@
       </a>
 
       <nav class="site-nav hidden xl:flex flex-nowrap items-center justify-self-center shrink-0" aria-label="Principal">
-        <a href="#como-funciona" class="site-nav-link hover:text-primary transition-colors">Como Funciona</a>
-        <a href="#por-dentro" class="site-nav-link hover:text-primary transition-colors">Por Dentro</a>
-        <a href="#clientes" class="site-nav-link hover:text-primary transition-colors">Para Clientes</a>
-        <a href="#prestadores" class="site-nav-link hover:text-primary transition-colors">Para Profissionais</a>
-        <a href="#planos" class="site-nav-link hover:text-primary transition-colors">Planos</a>
-        <a href="#seguranca" class="site-nav-link hover:text-primary transition-colors">Segurança</a>
-        <a href="#depoimentos" class="site-nav-link hover:text-primary transition-colors">Depoimentos</a>
+        <a href="#como-funciona" class="site-nav-link hover:text-brand-forest transition-colors">Como Funciona</a>
+        <a href="#por-dentro" class="site-nav-link hover:text-brand-forest transition-colors">Por Dentro</a>
+        <a href="#clientes" class="site-nav-link hover:text-brand-forest transition-colors">Para Clientes</a>
+        <a href="#prestadores" class="site-nav-link hover:text-brand-forest transition-colors">Para Profissionais</a>
+        <a href="#planos" class="site-nav-link hover:text-brand-forest transition-colors">Planos</a>
+        <a href="#seguranca" class="site-nav-link hover:text-brand-forest transition-colors">Segurança</a>
+        <a href="#depoimentos" class="site-nav-link hover:text-brand-forest transition-colors">Depoimentos</a>
       </nav>
 
       <div class="header-actions flex flex-nowrap items-center justify-end gap-2 shrink-0 ml-auto xl:ml-0">
         <a data-app-link data-app-path="/" class="header-cta hidden sm:inline-flex btn-primary text-sm font-semibold px-3 lg:px-4 py-2.5 rounded-xl">
           <span class="hidden 2xl:inline">Acessar </span>Web App
         </a>
-        <button id="menu-btn" type="button" class="xl:hidden p-2 rounded-lg text-brand-mint hover:bg-white/5 shrink-0" aria-label="Abrir menu">
+        <button id="menu-btn" type="button" class="xl:hidden p-2 rounded-lg text-brand-forest hover:bg-brand-forest/10 shrink-0" aria-label="Abrir menu">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
@@ -80,21 +82,21 @@
       <div class="flex justify-between items-center mb-8">
         <div class="brand-lockup">
           <img src="assets/logo-icon.svg" alt="" aria-hidden="true" width="36" height="36" class="rounded-xl" />
-          <span class="brand-name text-white font-extrabold">AgendaService</span>
+          <span class="brand-name text-brand-forest font-extrabold">AgendaService</span>
         </div>
-        <button id="close-menu" type="button" class="p-2 rounded-lg hover:bg-white/5" aria-label="Fechar menu">
+        <button id="close-menu" type="button" class="p-2 rounded-lg text-brand-forest hover:bg-brand-forest/10" aria-label="Fechar menu">
           <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
-      <nav class="flex flex-col gap-4 text-lg">
-        <a href="#como-funciona" class="site-nav-link hover:text-primary">Como Funciona</a>
-        <a href="#por-dentro" class="site-nav-link hover:text-primary">Por Dentro</a>
-        <a href="#clientes" class="site-nav-link hover:text-primary">Para Clientes</a>
-        <a href="#prestadores" class="site-nav-link hover:text-primary">Para Profissionais</a>
-        <a href="#planos" class="site-nav-link hover:text-primary">Planos</a>
-        <a href="#seguranca" class="site-nav-link hover:text-primary">Segurança</a>
-        <a href="#depoimentos" class="site-nav-link hover:text-primary">Depoimentos</a>
-        <a href="#leads" class="site-nav-link hover:text-primary">Novidades</a>
+      <nav class="flex flex-col gap-4 text-lg text-brand-ink">
+        <a href="#como-funciona" class="site-nav-link hover:text-brand-forest">Como Funciona</a>
+        <a href="#por-dentro" class="site-nav-link hover:text-brand-forest">Por Dentro</a>
+        <a href="#clientes" class="site-nav-link hover:text-brand-forest">Para Clientes</a>
+        <a href="#prestadores" class="site-nav-link hover:text-brand-forest">Para Profissionais</a>
+        <a href="#planos" class="site-nav-link hover:text-brand-forest">Planos</a>
+        <a href="#seguranca" class="site-nav-link hover:text-brand-forest">Segurança</a>
+        <a href="#depoimentos" class="site-nav-link hover:text-brand-forest">Depoimentos</a>
+        <a href="#leads" class="site-nav-link hover:text-brand-forest">Novidades</a>
       </nav>
       <a data-app-link data-app-path="/" class="mt-8 btn-primary text-center font-semibold py-3 rounded-xl">
         Acessar Web App
@@ -114,7 +116,7 @@
             </span>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-[3.25rem] font-extrabold leading-tight tracking-tight text-white">
               Serviços para o seu lar, com
-              <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-brand-soft">profissionais verificados</span>
+              <span class="text-brand-mint">profissionais verificados</span>
               e preço transparente
             </h1>
             <p class="mt-5 text-base sm:text-lg text-gray-300 max-w-xl leading-relaxed">
@@ -142,10 +144,10 @@
           <div class="relative flex justify-center lg:justify-end reveal reveal-delay-2">
             <div class="hero-portrait animate-float">
               <img
-                src="assets/agendaservice-prestadora-app.jpg?v=20260406"
+                src="assets/agendaservice-prestadora-app.jpg?v=20260406b"
                 alt="Prestadora AgendaService mostrando o Web App no celular"
                 width="720"
-                height="960"
+                height="900"
                 loading="eager"
                 fetchpriority="high"
               />

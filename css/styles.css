@@ -1,17 +1,21 @@
-/* AgendaService Landing — tema verde escuro alinhado ao app */
+/* AgendaService Landing — tokens iguais ao app (Header #F4F1EA + brand gradient) */
 
 :root {
+  --brand-cream: #f4f1ea;
   --brand-deep: #0a2a1e;
   --brand-forest: #0b2e22;
+  --brand-ink: #1b4332;
   --brand-mid: #1f4a3a;
   --brand-soft: #3a7458;
-  --brand-accent: #00e676;
-  --brand-accent-deep: #059669;
+  --brand-accent: #16a34a; /* green-600 do app */
+  --brand-accent-bright: #00e676;
+  --brand-accent-deep: #15803d;
   --brand-mint: #c5e8b0;
   --brand-text: #e6efe9;
   --brand-gradient: linear-gradient(to right, #0b2e22 0%, #1f4a3a 50%, #3a7458 100%);
   --surface: #121a16;
   --surface-elevated: #16201b;
+  --star: #eab308; /* yellow-500 */
 }
 
 html {
@@ -19,30 +23,30 @@ html {
 }
 
 body {
-  background-color: #0f1411;
-  background-image:
-    radial-gradient(ellipse 90% 55% at 50% -15%, rgba(31, 74, 58, 0.45), transparent 60%),
-    linear-gradient(180deg, #0f1411 0%, #0a2a1e 100%);
+  background-color: #0b2e22;
+  background-image: var(--brand-gradient);
+  background-attachment: fixed;
   color: var(--brand-text);
 }
 
 ::selection {
-  background: rgba(0, 230, 118, 0.28);
+  background: rgba(22, 163, 74, 0.28);
   color: #fff;
 }
 
 .glass {
-  background: rgba(11, 46, 34, 0.55);
+  background: rgba(11, 46, 34, 0.72);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(197, 232, 176, 0.12);
+  border: 1px solid rgba(197, 232, 176, 0.16);
 }
 
 .glass-strong {
-  background: rgba(10, 42, 30, 0.92);
+  background: #f4f1ea;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(197, 232, 176, 0.14);
+  border: 1px solid rgba(11, 46, 34, 0.12);
+  color: #0b2e22;
 }
 
 .gradient-border {
@@ -55,7 +59,7 @@ body {
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(135deg, rgba(0, 230, 118, 0.45), rgba(58, 116, 88, 0.35), rgba(255, 255, 255, 0.05));
+  background: linear-gradient(135deg, rgba(22, 163, 74, 0.55), rgba(58, 116, 88, 0.35), rgba(255, 255, 255, 0.06));
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
@@ -65,47 +69,68 @@ body {
 
 .hero-glow {
   background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(31, 74, 58, 0.55), transparent),
-    radial-gradient(ellipse 40% 30% at 90% 20%, rgba(0, 230, 118, 0.08), transparent);
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(58, 116, 88, 0.55), transparent 70%),
+    linear-gradient(180deg, rgba(11, 46, 34, 0.35) 0%, transparent 70%);
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #00e676, #059669);
-  color: #062016;
-  box-shadow: 0 8px 32px rgba(0, 230, 118, 0.22);
-  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+  background: #16a34a;
+  color: #fff !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+#site-header .btn-primary {
+  background: #0b2e22;
+  color: #fff !important;
+  box-shadow: 0 4px 14px rgba(11, 46, 34, 0.25);
+}
+
+#site-header .btn-primary:hover {
+  background: #164634;
 }
 
 .btn-primary:hover {
+  background: #15803d;
   transform: translateY(-1px);
-  box-shadow: 0 12px 40px rgba(0, 230, 118, 0.32);
-  filter: brightness(1.05);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
 }
 
 .btn-outline-gold,
 .btn-outline-brand {
-  border: 1px solid rgba(197, 232, 176, 0.4);
-  background: rgba(197, 232, 176, 0.06);
-  color: var(--brand-mint);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: transparent;
+  color: #fff;
   transition: background 0.2s, border-color 0.2s, transform 0.2s;
 }
 
 .btn-outline-gold:hover,
 .btn-outline-brand:hover {
-  background: rgba(197, 232, 176, 0.12);
-  border-color: rgba(0, 230, 118, 0.55);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.65);
   transform: translateY(-1px);
 }
 
 .section-label {
   letter-spacing: 0.2em;
+  color: #c5e8b0 !important;
 }
 
-/* Header — alinhado ao footer verde escuro do app */
+.star-gold {
+  fill: var(--star);
+  color: var(--star);
+}
+
+.star-gold[fill='none'] {
+  fill: none;
+  stroke: #6b7280;
+}
+
+/* Header — igual ao app: creme #F4F1EA + texto #0B2E22 */
 #site-header {
-  background: rgba(10, 42, 30, 0.95);
-  border-bottom: 1px solid rgba(197, 232, 176, 0.12);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  background: #f4f1ea;
+  border-bottom: 1px solid rgba(11, 46, 34, 0.1);
+  box-shadow: 0 4px 16px rgba(11, 46, 34, 0.08);
 }
 
 #site-header .header-inner {
@@ -135,7 +160,7 @@ body {
   font-size: 1.15rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #fff;
+  color: #0b2e22;
   line-height: 1;
 }
 
@@ -143,7 +168,8 @@ body {
   margin-top: 0.2rem;
   font-size: 0.7rem;
   font-weight: 500;
-  color: rgba(197, 232, 176, 0.85);
+  color: #1b4332;
+  opacity: 0.8;
   letter-spacing: 0.04em;
 }
 
@@ -164,7 +190,7 @@ body {
   flex-wrap: nowrap;
   gap: 0.875rem;
   font-size: 0.8125rem;
-  color: rgba(230, 239, 233, 0.88);
+  color: #1b4332;
 }
 
 @media (min-width: 1280px) {
@@ -199,24 +225,25 @@ body {
   justify-self: end;
 }
 
-/* Hero image — foto campanha (já inclui o app no celular) */
+/* Hero image — foto campanha sem cortar a cabeça */
 .hero-portrait {
   position: relative;
-  width: min(100%, 360px);
+  width: min(100%, 420px);
   margin-inline: auto;
 }
 
 .hero-portrait img {
   width: 100%;
   height: auto;
+  max-height: none;
   display: block;
   border-radius: 1.75rem;
-  border: 1px solid rgba(197, 232, 176, 0.2);
+  border: 1px solid rgba(197, 232, 176, 0.22);
   box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.45),
-    0 0 0 1px rgba(0, 230, 118, 0.08);
-  object-fit: cover;
-  aspect-ratio: 3 / 4;
+    0 24px 60px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(22, 163, 74, 0.12);
+  object-fit: contain;
+  object-position: top center;
 }
 
 .phone-frame {
@@ -247,9 +274,9 @@ body {
 }
 
 .plan-card.is-featured {
-  border-color: rgba(0, 230, 118, 0.35);
-  background: linear-gradient(165deg, rgba(0, 230, 118, 0.1), rgba(11, 46, 34, 0.75));
-  box-shadow: 0 12px 40px rgba(0, 230, 118, 0.12);
+  border-color: rgba(22, 163, 74, 0.45);
+  background: linear-gradient(165deg, rgba(22, 163, 74, 0.16), rgba(11, 46, 34, 0.78));
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
 }
 
 .plan-badge {
@@ -260,8 +287,8 @@ body {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #062016;
-  background: linear-gradient(135deg, #00e676, #34d399);
+  color: #fff;
+  background: #16a34a;
   padding: 0.35rem 0.65rem;
   border-radius: 999px;
 }
@@ -293,12 +320,12 @@ body {
   font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: #00e676;
+  color: #86efac;
   margin-top: 0.35rem;
 }
 
 .plan-card.is-featured .plan-price-sub {
-  color: #86efac;
+  color: #c5e8b0;
 }
 
 .plan-price-taxa {
@@ -306,7 +333,7 @@ body {
   margin-top: 0.5rem;
   font-size: 0.8rem;
   font-weight: 600;
-  color: #00e676;
+  color: #86efac;
 }
 
 .plan-tagline {
@@ -314,8 +341,8 @@ body {
 }
 
 .trial-card {
-  border-color: rgba(0, 230, 118, 0.28);
-  background: rgba(0, 230, 118, 0.07);
+  border-color: rgba(22, 163, 74, 0.35);
+  background: rgba(22, 163, 74, 0.1);
 }
 
 .trial-status-icon {
@@ -327,8 +354,8 @@ body {
   border-radius: 999px;
   font-size: 0.7rem;
   font-weight: 700;
-  color: #062016;
-  background: #00e676;
+  color: #fff;
+  background: #16a34a;
 }
 
 .trial-note {
@@ -340,7 +367,7 @@ body {
 }
 
 .trial-note strong {
-  color: #00e676;
+  color: #86efac;
   font-weight: 700;
 }
 
@@ -381,13 +408,13 @@ body {
 
 .input-field:focus {
   outline: none;
-  border-color: rgba(0, 230, 118, 0.55);
-  box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.15);
+  border-color: rgba(22, 163, 74, 0.55);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
 }
 
 .toast {
   background: linear-gradient(135deg, #1f4a3a, #0b2e22);
-  border: 1px solid rgba(0, 230, 118, 0.35);
+  border: 1px solid rgba(22, 163, 74, 0.4);
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, 12px);
