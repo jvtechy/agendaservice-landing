@@ -24,7 +24,7 @@ window.AGENDASERVICE_CONFIG = {
     taxa_job: 20,
   },
   /** Incremente ao trocar PNGs em assets/ (cache do navegador e CDN). */
-  assetsVersion: '20260330',
+  assetsVersion: '20260406',
   /** Taxa por job (%) quando a coluna taxa_job não vier do Supabase. */
   taxaPorCodigo: {
     trial: 20,
@@ -46,7 +46,7 @@ window.AGENDASERVICE_CONFIG = {
     {
       perfil: 'cliente',
       titulo: 'Meus agendamentos',
-      arquivo: 'CLIENTE_MEUS_AGENDAMENTOS.png',
+      arquivo: 'CLIENTE_MEUS_AGENDAMENTOS-2.PNG',
       descricao: 'Lista de pedidos em andamento — compare prestadores e escolha quem vai atender.',
     },
     {
@@ -70,25 +70,25 @@ window.AGENDASERVICE_CONFIG = {
     {
       perfil: 'prestador',
       titulo: 'Serviços disponíveis',
-      arquivo: 'PRESTADOR_SERVICOS_DISPONIVEIS.png',
+      arquivo: 'PRESTADOR_SERVICOS_DISPONIVEIS-2.png',
       descricao: 'Oportunidades na região após o cliente escolher o prestador.',
     },
     {
       perfil: 'prestador',
       titulo: 'Calendário de serviços',
-      arquivo: 'PRESTADOR_CALENDARIO_DE_SERVICOS.png',
+      arquivo: 'PRESTADOR_CALENDARIO_DE_SERVICOS-2.png',
       descricao: 'Agenda do dia e da semana com serviços confirmados.',
     },
     {
       perfil: 'prestador',
       titulo: 'Meus serviços — mapa',
-      arquivo: 'PRESTADOR_MEUS_SERVICOS-MAPA.png',
+      arquivo: 'PRESTADOR_MEUS_SERVICOS-MAPA-2.PNG',
       descricao: 'Mapa com localização dos atendimentos para planejar o deslocamento.',
     },
     {
       perfil: 'prestador',
       titulo: 'Meus ganhos',
-      arquivo: 'PRESTADOR_MEUS_GANHOS.png',
+      arquivo: 'PRESTADOR_MEUS_GANHOS-2.png',
       descricao: 'Resumo de valores a receber e histórico de pagamentos.',
     },
   ],
